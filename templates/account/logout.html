@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %} {% trans "LogOut" %} {% endblock title %}
+
+{% block main %}
+<section class='mt-150'>
+    <h2 class='text-center'> {% trans "We Missed You ?" %} </h2>
+    <br>
+    <form class='text-center mb-3' action="" method='POST'>
+        {% csrf_token %}
+        <button class='btn btn-danger'> {% trans "Log Out" %} </button>
+    </form>
+</section>
+{% endblock main %}

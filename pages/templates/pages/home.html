@@ -1,0 +1,355 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% block title %}{% trans "Home" %}{% endblock title %}
+{% block main %}  
+    <section style='margin-top:106px;' class="counter-section ptb-100">
+        <div class="container">
+            <div class="counter-title text-center">
+                <a class='bg-dark' href="#"><h2 class='text-white'>{{about.shop_name}}</h2></a>
+            </div>
+            <div class="row">   
+                <div class="col-sm-12 col-md-12 col-lg-12 text-center">
+                    <h3 class='text-light'>{% trans "the world cosmetic product" %}</h3>
+                    <a class='btn btn-pink' href="{% url "productlist" %}">{% trans "Products" %} <i class="fa fa-arrow-left"></i></a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="latest-motors pt-100 pb-70">
+        <div class="container">
+            <div class="row">
+                {% for category in categories %}
+                <div class="col-md-6 col-lg-3">
+                    <div class="single-add-box">    
+                        <div class="image">
+                            <a href="{% url "product_category" category.id %}">
+                                <img class='cat-cover' src="{{category.cover.url}}" alt="Image">
+                            </a>
+                        </div> 
+                        <div class="image-caption-wrapper border-caption">
+                            <div class="add-box-content">
+                                <a href="{% url "product_category" category.id %}"><h3>{{category.title}}</h3></a>
+                                <div class="info-list">
+                                    <ul>
+                                        <li>{{category.cover_text}}</li>
+                                        <li><a class='btn btn-pink mt-2' href="{% url "product_category" category.id %}">{% trans "watch product" %} <i class='fa fa-arrow-left text-dark'></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+        <!-- Start Recently Added -->
+        <section class="recent-add-section pt-100 pb-70 bg-even">
+            <div class="container">
+                <div class="section-title text-left">
+                    <h2>{% trans "Last Products" %}</h2>
+                    <a class="btn btn-pink" href="{% url "productlist" %}">{% trans "watch all" %} <i class="fa fa-arrow-left"></i></a>
+                </div>
+                <div class="add-slider owl-carousel owl-theme">
+                    <div class="row">
+                        {% for product in products_first %}
+                            <div class="col-md-6 col-lg-3">
+                                <div class="single-add-box">   
+                                    <div class="image">
+                                        <a href="{% url "product_detail" product.id %}">
+                                            <img style="height:200px;" src="{{product.image1.url}}" alt="Image">
+                                        </a>
+                                    </div> 
+                                    <div class="image-caption-wrapper">
+                                        <div class="add-box-content">
+                                            <a href="{% url "product_detail" product.id %}"><h3>{{product.persian_title}} | {{product.english_title}}</h3></a>
+                                            <div class="info-list">
+                                                <ul>
+                                                    <li><i class="fa fa-tag text-dark"></i> 
+                                                        {% for cat in product.category.all %}
+                                                        {{cat.title}}-
+                                                        {% endfor %} <br>
+                                                        {% trans "balance" %} : {{product.count}}
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="add-box-bottom">
+                                            {% if product.discount_price %}
+                                                <span><h5 class='text-mute'><del>{{product.orginal_price|intcomma}}</del></h5></span><br>
+                                                <span><h5>{{product.discount_price|intcomma}} {% trans "tooman" %}</h5></span>
+                                            {% else %}
+                                            <a href="{% url "product_detail" product.id %}"><h5>{{product.orginal_price|intcomma}}</h5></a>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <div class="row">
+                        {% for product in products_second %}
+                            <div class="col-md-6 col-lg-3">
+                                <div class="single-add-box">   
+                                    <div class="image">
+                                        <a href="{% url "product_detail" product.id %}">
+                                            <img style="height:200px;" src="{{product.image1.url}}" alt="Image">
+                                        </a>
+                                    </div> 
+                                    <div class="image-caption-wrapper">
+                                        <div class="add-box-content">
+                                            <a href="{% url "product_detail" product.id %}"><h3>{{product.persian_title}}| {{product.english_title}}</h3></a>
+                                            <div class="info-list">
+                                                <ul>
+                                                    <li><i class="fa fa-tag text-dark"></i> 
+                                                        {% for cat in product.category.all %}
+                                                        {{cat.title}}-
+                                                        {% endfor %}
+                                                        <br>
+                                                        {% trans "balance" %} : {{product.count}}
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="add-box-bottom">
+                                            {% if product.status == 'e' %}
+                                                {% if product.discount_price %}
+                                                    <span><h5 class='text-mute'><del>{{product.orginal_price|intcomma}}</del></h5></span><br>
+                                                    <span><h5>{{product.discount_price|intcomma}} {% trans "tooman" %}</h5></span>
+                                                {% else %}
+                                                <a href="{% url "product_detail" product.id %}"><h5>{{product.orginal_price|intcomma}}</h5></a>
+                                                {% endif %}
+                                            {% else %}
+                                            <a class='text-gray' href="{% url "product_detail" product.id %}"><h5>{% trans "Finished !" %}</h5></a>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End Recently Added -->
+        <!-- Start Recently Added -->
+        <section class="recent-add-section pt-100 pb-70 bg-odd">
+            <div class="container">
+                <div class="section-title text-left">
+                    <h2>{% trans "Trend Products" %}</h2>
+                    <a class="btn btn-pink" href="{% url "productlist" %}">{% trans "watch all" %} <i class="fa fa-arrow-left"></i></a>
+                </div>
+                <div class="add-slider owl-carousel owl-theme">
+                    <div class="row">
+                        {% for product in trend_products_first %}
+                            <div class="col-md-6 col-lg-3">
+                                <div class="single-add-box">   
+                                    <div class="image">
+                                        <a href="{% url "product_detail" product.id %}">
+                                            <img style="height:200px;" src="{{product.image1.url}}" alt="Image">
+                                        </a>
+                                    </div> 
+                                    <div class="image-caption-wrapper">
+                                        <div class="add-box-content">
+                                            <a href="{% url "product_detail" product.id %}"><h3>{{product.persian_title}}| {{product.english_title}}</h3></a>
+                                            <div class="info-list">
+                                                <ul>
+                                                    <li><i class="fa fa-tag text-dark"></i> 
+                                                        {% for cat in product.category.all %}
+                                                        {{cat.title}}-
+                                                        {% endfor %}
+                                                        <br>
+                                                        {% trans "balance" %} : {{product.count}}
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="add-box-bottom">
+                                            {% if product.status == 'e' %}
+                                                {% if product.discount_price %}
+                                                    <span><h5 class='text-mute'><del>{{product.orginal_price|intcomma}}</del></h5></span><br>
+                                                    <span><h5>{{product.discount_price|intcomma}} {% trans "tooman" %}</h5></span>
+                                                {% else %}
+                                                <a href="{% url "product_detail" product.id %}"><h5>{{product.orginal_price|intcomma}}</h5></a>
+                                                {% endif %}
+                                            {% else %}
+                                            <a class='text-gray' href="{% url "product_detail" product.id %}"><h5>{% trans "Finished !" %}</h5></a>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <div class="row">
+                        {% for product in trend_products_second %}
+                            <div class="col-md-6 col-lg-3">
+                                <div class="single-add-box">   
+                                    <div class="image">
+                                        <a href="{% url "product_detail" product.id %}">
+                                            <img style="height:200px;" src="{{product.image1.url}}" alt="Image">
+                                        </a>
+                                    </div> 
+                                    <div class="image-caption-wrapper">
+                                        <div class="add-box-content">
+                                            <a href="{% url "product_detail" product.id %}"><h3>{{product.persian_title}}| {{product.english_title}}</h3></a>
+                                            <div class="info-list">
+                                                <ul>
+                                                    <li><i class="fa fa-tag text-dark"></i> 
+                                                        {% for cat in product.category.all %}
+                                                        {{cat.title}}-
+                                                        {% endfor %}
+                                                        <br>
+                                                        {% trans "balance" %} : {{product.count}}
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="add-box-bottom">
+                                            {% if product.status == 'e' %}
+                                                {% if product.discount_price %}
+                                                    <span><h5 class='text-mute'><del>{{product.orginal_price|intcomma}}</del></h5></span><br>
+                                                    <span><h5>{{product.discount_price|intcomma}} {% trans "tooman" %}</h5></span>
+                                                {% else %}
+                                                <a href="{% url "product_detail" product.id %}"><h5>{{product.orginal_price|intcomma}}</h5></a>
+                                                {% endif %}
+                                            {% else %}
+                                            <a class='text-gray' href="{% url "product_detail" product.id %}"><h5>{% trans "Finished !" %}</h5></a>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End Recently Added -->
+
+        <!-- Start About Section -->
+        <section class="about-section pb-100 pt-100">
+            <div class="container-fluid">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <div class="ab-left">
+                            <div class="section-title">
+                                <h2>{% trans "About" %} {{about.shop_name}}</h2>
+                            </div>
+                            <div class="single-about">
+                                <div class="text">
+                                    <p>{{about.work_description|linebreaks}}</p>
+                                </div>
+                                <ul>
+                                    <h2>{% trans "why Us" %}</h2>
+                                    {% for why in why_us %}
+                                    <li><i class="fa fa-check-circle-o" aria-hidden="true"></i>{{why.title}}</li>
+                                    {% endfor %}
+                                </ul>
+                                <a href="{% url "aboutus" %}" class="custom-btn2">{% trans "Read More" %} <i class="fa fa-arrow-left"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="single-about">
+                            <div class="image-two">
+                                <img src="{% static "assets/img/banner-top.webp" %}" alt="Image">
+                                <div class="ractangle-shape"></div>
+                            </div>
+                            <div class="image-one">
+                                <img src="{% static "assets/img/banner-top2.jpg" %}" alt="Image">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End About Section -->
+        <section class="ptb-100">
+            <div class="accordion" id="accordionExample">
+                {% for faq in faqs %}
+                <div class="card">
+                    <div class="card-header" id="heading{{faq.id}}">
+                        <h2 class="mb-0">
+                            <button class="btn text-dark btn-block text-left" type="button" data-toggle="collapse" data-target="#collapse{{faq.id}}" aria-expanded="false" aria-controls="collapse{{faq.id}}">
+                                <i class="fa fa-arrow-down" ></i> {{faq.question}}
+                            </button>
+                        </h2>
+                    </div>
+                
+                    <div id="collapse{{faq.id}}" class="collapse bg-pink" aria-labelledby="heading{{faq.id}}" data-parent="#accordionExample">
+                        <div class="card-body">
+                            {{faq.answer|linebreaks}}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                <a href="{% url "faq" %}" class="btn btn-pink mt-3 mr-3">{% trans "Read More" %} <i class='fa fa-arrow-left'></i></a>
+            </div>
+        </section>
+        <!-- Start News Section -->
+        <section class="news-section ptb-100">
+            <div class="container">
+                <div class="section-title text-center">
+                    <h2>{% trans "Latest Learn" %}</h2>
+                </div>
+                <div class="news-slider owl-carousel owl-theme">
+                    {% for learn in learns %}
+                    <div class="single-news">
+                        <div class="image">
+                            <a href="blog-details.html">
+                                <img class='blog-image' src="{{learn.cover.url}}" alt="Image">
+                            </a>
+                        </div>
+                        <div class="image-cap">
+                            <span>
+                                <i class="fa fa-calendar text-dark"></i>
+                                {{learn.created}}
+                            </span>
+                            <a href="blog-details.html">
+                                <h3>{{learn.title}}</h3>
+                            </a>
+                            <p>{{learn.text1|truncatewords:7|linebreaks}}</p>
+                            <a href="{% url "blog_detail" learn.id %}" class="btn btn-pink">{% trans "Read More" %} <i class='fa fa-arrow-left'></i></a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+        <!-- End News Section -->
+
+        <!-- Start Logo Section -->
+        {% comment %} <section class="choose-section ptb-100">
+            <div class="section-title text-center">
+                <h2>{% trans "Product Brands" %}</h2>
+            </div>
+            <div class="logo-section">
+                <div class="container">
+                    <div class="logo-slider owl-carousel owl-theme">
+                        <div class="single-logo">
+                            <img src="{% static "assets/img/logo/1.png" %}" alt="Logo Image">
+                        </div>
+                        <div class="single-logo">
+                            <img src="{% static "assets/img/logo/2.png" %}" alt="Logo Image">
+                        </div>
+                        <div class="single-logo">
+                            <img src="{% static "assets/img/logo/3.png" %}" alt="Logo Image">
+                        </div>
+                        <div class="single-logo">
+                            <img src="{% static "assets/img/logo/4.png" %}" alt="Logo Image">
+                        </div>
+                        <div class="single-logo">
+                            <img src="{% static "assets/img/logo/5.png" %}" alt="Logo Image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section> {% endcomment %}
+        <!-- Start End Logo Section -->
+    {% endblock main %}

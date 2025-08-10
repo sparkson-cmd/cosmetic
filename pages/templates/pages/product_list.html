@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% block title %}{% trans "Product List" %}{% endblock title %}
+{% block main %}
+        <!-- Start All Page Banner -->
+        <section class="all-page-banner item-one">
+            <div class="d-table">
+                <div class="d-tablecell">
+                    <div class="container">
+                        <div class="banner-text text-center">
+                            <h1>{% trans "Shop" %}</h1>
+                            <ul>
+                                <li>
+                                    <a href="{% url "home" %}">{% trans "Home" %} <i class="fa fa-angle-left" aria-hidden="true"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End All Page Banner -->
+
+        <!-- Start Single Shop -->
+        <section class="shop-section ptb-100">
+            <div class="container">
+                <div class="section-title text-center">
+                    <h2>{% trans "All Products" %}</h2>
+                    <p>{% trans "wish you find any product you want" %}</p>
+                    <span>{% trans "Products" %}</span>
+                </div>
+                <div class="row">
+                    {% for product in allproducts %}
+                        <div class="col-sm-6 col-md-4 col-lg-4">
+                            <div class="single-shop">
+                                <div class="shop-image">
+                                    <a href="{% url "product_detail" product.id %}"><img class="product-image" src="{{product.image1.url}}" alt="Image"></a>
+                                </div>
+                                <div class="image-caption">
+                                    <a href="{% url "product_detail" product.id %}"><h3>{{product.persian_title}}| {{product.english_title}}</h3></a>
+                                    {% if product.status == 'e' %}
+                                        {% if product.discount_price %}
+                                        <span class='text-dark'><del>{{product.orginal_price|intcomma}}</del></span>
+                                        <span class='text-dark px-2'>{{product.discount_price|intcomma}} {% trans "tomman" %}</span>
+                                        {% else %}
+                                        <span class='text-dark'>{{product.orginal_price|intcomma}} {% trans "tomman" %}</span>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class='text-grey px-2'>{% trans "Finished !" %}</span>
+                                    {% endif %} <br>
+                                    <div style='float:right;'><i class='fa fa-tag'>
+                                        {% for p_cat in product.category.all  %}
+                                        <span class='text-dark'>{{p_cat.title}} ,</span>
+                                        {% endfor %}
+                                    </i>
+                                    </div>
+                                    <div style='float:left;'>
+                                        <span class='text-dark pl-1'> {% trans "balance" %} : {{product.count}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+                {% if page_obj.has_other_pages %}
+                <nav class="pagination-wrap">
+                    <ul class="pagination pagination-lg m-0">
+                        {% if page_obj.has_previous %}
+                        <li class="page-item ">
+                            <a class='page-link' href="?page={{ page_obj.previous_page_number}}" >
+                                <span aria-hidden="true"><i class="fa fa-long-arrow-right text-dark" aria-hidden="true"></i></span>
+                                <span class="sr-only">{% trans "previous" %}</span>
+                            </a>
+                        </li>
+                        {% endif %}
+                        {% for i in page_obj.paginator.page_range %}
+                            {% if page_obj.number == i %}
+                                <li class="page-item active">
+                                    <a class="page-link" href="?page={{i}}" tabindex="-1">{{i}}</a>
+                                </li>
+                            {% else %}
+                                <li class="page-item"><a class="page-link" href="?page={{i}}">{{i}}</a></li>
+                            {% endif %}
+                        {% endfor %}
+                        {% if page_obj.has_next  %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.next_page_number}}" aria-label="Next">
+                                    <span aria-hidden="true"><i class="fa fa-long-arrow-left text-dark" aria-hidden="true"></i></span>
+                                    <span class="sr-only">{% trans "next" %}</span>
+                                </a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+                {% endif %}
+            </div>
+        </section>
+        <!-- End Single Shop -->
+{% endblock main %}

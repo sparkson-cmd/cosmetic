@@ -1,0 +1,111 @@
+{% load static %}
+{% load i18n %}
+<!doctype html>
+<html lang="fa">
+    <head>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="keywords" content="HTML5,CSS3,HTML,Template,multi-page,Kiaro - Car Dealer & Automotive HTML Template" >
+        <meta name="description" content="Kiaro - Car Dealer & Automotive HTML Template">
+        <meta name="author" content="Barat Hadian">
+
+        <!-- All CSS -->
+        <link rel="stylesheet" href="{% static "assets/css/bootstrap.min.css" %}">
+        <!-- Owl-Carosel CSS -->
+        <link rel="stylesheet" href="{% static "assets/css/owl.carousel.min.css" %}">
+        <!-- Theme Default CSS -->
+        <link rel="stylesheet" href="{% static "assets/css/owl.theme.default.min.css" %}">
+        <!-- Font Awesome CSS -->
+        <link rel="stylesheet" href="{% static "assets/css/font-awesome.min.css" %}">
+        <!-- Magnific Popup CSS -->
+        <link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
+        <!-- Flat Icon CSS -->
+        <link rel="stylesheet" href="{% static "assets/css/flaticon.css" %}">
+        <!--  Nice Select CSS -->
+        <link rel="stylesheet" href="{% static "assets/css/nice-select.css" %}">
+        <!--  Animate CSS -->
+        <link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
+        <!--  Slick CSS -->
+        <link rel="stylesheet" href="{% static "assets/css/slick.css" %}">
+        <!-- Style CSS -->
+        <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
+        <!-- Responsive CSS -->
+        <link rel="stylesheet" href="{% static "assets/css/responsive.css" %}">
+        <!-- RTL CSS -->
+        <link rel="stylesheet" href="{% static "assets/css/rtl.css" %}">
+
+        <!-- Title -->
+        <title>{% trans "404 Error" %}</title>
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" href="{% static "assets/img/favicon.png" %}">
+    </head>
+
+    <body>
+        <!-- Start Preloader -->
+        <div class="preloader">
+            <div class="loader">
+                <div class="spinner">
+                    <div class="double-bounce1"></div>
+                    <div class="double-bounce2"></div>
+                </div>
+            </div>
+        </div>
+        <!-- Start End Preloader -->
+
+        <!-- Error Page --> 
+        <section class="error-page ptb-100">
+            <div class="d-table">
+                <div class="d-tablecell">
+                    <div class="container">
+                        <div class="error-item-wrapper text-center">
+                            <div class="single-error">
+                                <h1>{% trans "404" %}</h1>
+                                <h4><span>{% trans "Sorry" %}</span> {% trans "Page not Found" %}!</h4>
+                            </div>
+                            <div class="custom-button">
+                                <a href="{% url "home" %}" class="custom-btn2">
+                                    {% trans "Home Page" %}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End Error Page --> 
+        
+        
+        <!-- All Js -->
+        <!-- Jquery Min Js -->
+        <script src="{% static "assets/js/jquery-min.js" %}"></script>
+        <!-- Popper Min Js -->
+        <script src="{% static "assets/js/popper.min.js" %}"></script>
+        <!-- Bootstrap Min Js -->
+        <script src="{% static "assets/js/bootstrap.min.js" %}"></script>
+        <!-- Owl.Carousel Min Js -->
+        <script src="{% static "assets/js/owl.carousel.min.js" %}"></script>
+        <!-- Nice Select Js -->
+        <script src="{% static "assets/js/jquery.nice-select.js" %}"></script>
+        <!-- Meanmenu Min Js -->
+        <script src="{% static "assets/js/jquery.meanmenu.js" %}"></script>
+        <!-- Popup Magnific -->
+        <script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
+        <!-- Slick Js -->
+        <script src="{% static "assets/js/slick.min.js" %}"></script>
+        <!-- WOW Js -->
+        <script src="{% static "assets/js/wow.min.js" %}"></script>
+        <!-- Counter Js -->
+        <script src="{% static "assets/js/jquery.counterup.min.js" %}"></script>
+        <!-- Waypoints Js -->
+        <script src="{% static "assets/js/waypoints.min.js" %}"></script>
+        <!-- Form Ajaxchimp JS -->
+		<script src="{% static "assets/js/jquery.ajaxchimp.min.js" %}"></script>
+		<!-- Form Validator JS -->
+		<script src="{% static "assets/js/form-validator.min.js" %}"></script>
+		<!-- Contact JS -->
+		<script src="{% static "assets/js/contact-form-script.js" %}"></script>
+        <!-- Active Js -->
+        <script src="{% static "assets/js/active.js" %}"></script>
+    </body>
+</html>

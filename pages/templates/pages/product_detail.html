@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+{% block title %} {{product.title}} {% endblock title %}
+{% block main %}
+        <!-- Start All Page Banner -->
+        <section class="all-page-banner item-one">
+            <div class="d-table">
+                <div class="d-tablecell">
+                    <div class="container">
+                        <div class="banner-text text-center">
+                            <h1>{{product.persian_title}}</h1>
+                            <ul>
+                                <li>
+                                    <a href="{% url "home" %}">{% trans "Home" %} <i class="fa fa-angle-left" aria-hidden="true"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End All Page Banner -->
+
+        <!-- Start Single Shop -->
+        <section class="shop-section ptb-100">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="left-shop">
+                            <!-- Shop Cart Details Start -->
+                            <div class="cart-details pb-70">
+                                <div class="row align-items-center">
+                                    <div class="col-md-6 col-lg-4">
+                                        <div class="shop-single-slider">
+                                            <div class="slider-for border-for">
+                                                <div><img class="detail-main-img" src="{{product.image1.url}}" alt></div>
+                                                {% if product.image2 %}
+                                                <div><img class="detail-main-img" src="{{product.image2.url}}" alt></div>
+                                                {% endif %}
+                                                {% if product.image3 %}
+                                                <div><img class="detail-main-img" src="{{product.image3.url}}" alt></div>
+                                                {% endif %}
+                                                {% if product.image4 %}
+                                                <div><img class="detail-main-img" src="{{product.image4.url}}" alt></div>
+                                                {% endif %}
+                                                {% if product.image5 %}
+                                                <div><img class="detail-main-img" src="{{product.image5.url}}" alt></div>
+                                                {% endif %}
+                                                {% if product.image6 %}
+                                                <div><img class="detail-main-img" src="{{product.image6.url}}" alt></div>
+                                                {% endif %}
+                                            </div>
+                                            <div class="slider-nav border-nav">
+                                                <div><img class="detail-nav-img" src="{{product.image1.url}}" alt></div>
+                                                {% if product.image2 %}
+                                                <div><img class="detail-nav-img" src="{{product.image2.url}}" alt></div>
+                                                {% endif %}
+                                                {% if product.image3 %}
+                                                <div><img class="detail-nav-img" src="{{product.image3.url}}" alt></div>
+                                                {% endif %}
+                                                {% if product.image4 %}
+                                                <div><img class="detail-nav-img" src="{{product.image4.url}}" alt></div>
+                                                {% endif %}
+                                                {% if product.image5 %}
+                                                <div><img class="detail-nav-img" src="{{product.image5.url}}" alt></div>
+                                                {% endif %}
+                                                {% if product.image6 %}
+                                                <div><img class="detail-nav-img" src="{{product.image6.url}}" alt></div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 col-lg-8">
+                                        <div class="product-details">
+                                            <h3>{{product.persian_title}}</h3>
+                                            <h3>{{product.english_title}}</h3>
+                                            <span>{% trans "balance" %} : {{product.count}}</span>
+                                            <div class="price">
+                                                {% if product.status == 'e' %}
+                                                    {% if product.discount_price %}
+                                                    <span class="current text-dark">{{product.discount_price}} {% trans "tooman" %}</span>
+                                                    <del class="old">{{product.orginal_price}}</del>
+                                                    {% else %}
+                                                    <span class="current">{{product.orginal_price}} {% trans "tooman" %}</span>
+                                                    {% endif %}
+                                                {% else %}
+                                                <span style='color:gray;' class="current">{% trans "Finished !" %}</span>
+                                                {% endif %}
+                                            </div>
+                                            <p>{{product.product_option|linebreaks}}</p>
+                
+                                            <div class="product-option">
+                                                <form class="form">
+                                                    <div class="product-row">
+                                                        <div>
+                                                            <input id="product-count" type="number" value="1" name="product-count">
+                                                        </div>
+                                                        <div>
+                                                            <button type="submit" class="theme-btn text-dark">{% trans "Add to cart" %}</button>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div> 
+                                            <h6>
+                                                <span>{% trans "Categories" %} : </span>
+                                                {% for cat in categories %}
+                                                <span>{{cat.title}}</span>
+                                                {% endfor %}
+                                            </h6>
+                                        </div> <!-- Products Details -->
+                                    </div> 
+                                </div> <!-- end row -->
+                            </div>
+                            <!-- End Shop Cart Details -->
+                            
+                            <!-- Shop Cart Tab Start -->
+                            <section class="shop-cart-tab">
+                                <div class="container">
+                                    <ul class="nav nav-pills" role="tablist">
+                                        <li class="nav-item">
+                                            <a class="nav-link active" data-toggle="pill" href="#home">{% trans "Description" %}</a>
+                                        </li>
+                                    </ul>
+                                    <!-- Tab panes -->
+                                    <div class="tab-content shop-tab">
+                                        <div id="home" class="tab-pane active description">
+                                            <h3 class='text-dark'>{% trans "description" %}</h3>
+                                            <p>{{product.description|linebreaks}}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <!-- End Shop Cart Tab -->
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4">
+                        <div class="right-shop">
+                            <div class="category-wrapper">
+                                <div class="cate-box">
+                                    <div class="cate-title">
+                                        <h3>{% trans "Categories" %}</h3>
+                                    </div>
+                                    <ul class="cate-list">
+                                        {% for single_cat in category %}
+                                        <li>
+                                            <a href="{% url "product_category" single_cat.id %}">
+                                                <i class="fa fa-angle-left" aria-hidden="true"></i>
+                                                {{single_cat.title}}
+                                            </a>
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+
+                            {% comment %} <div class="top-rated-products">
+                                <div class="products-box">
+                                    <div class="pro-title">
+                                        <h3>محصولات برتر</h3>
+                                    </div>
+                                    <div class="product-wrapper">
+                                        <div class="row align-items-center">
+                                            <div class="col-9">
+                                                <div class="single-product">
+                                                    <a href="#"><h3>تایر حرفه ای</h3></a>
+                                                    <ul class="star-list">
+                                                        <li><i class="fa fa-star"></i></li>
+                                                        <li><i class="fa fa-star"></i></li>
+                                                        <li><i class="fa fa-star"></i></li>
+                                                        <li><i class="fa fa-star"></i></li>
+                                                        <li><i class="fa fa-star"></i></li>
+                                                    </ul>
+                                                    <div class="price">
+                                                        <span>800000 تومان</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-3">
+                                                <div class="single-product single-product-image">
+                                                    <img src="assets/img/shop/related-post/1.png" alt="Image">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="product-wrapper">
+                                        <div class="row align-items-center">
+                                            <div class="col-9">
+                                                <div class="single-product">
+                                                    <a href="#"><h3>تایر حرفه ای</h3></a>
+                                                    <ul class="star-list">
+                                                        <li><i class="fa fa-star"></i></li>
+                                                        <li><i class="fa fa-star"></i></li>
+                                                        <li><i class="fa fa-star"></i></li>
+                                                        <li><i class="fa fa-star"></i></li>
+                                                        <li><i class="fa fa-star"></i></li>
+                                                    </ul>
+                                                    <div class="price">
+                                                        <span>800000 تومان</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-3">
+                                                <div class="single-product single-product-image">
+                                                    <img src="assets/img/shop/related-post/2.png" alt="Image">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="product-wrapper">
+                                        <div class="row align-items-center">
+                                            <div class="col-9">
+                                                <div class="single-product">
+                                                    <a href="#"><h3>تایر حرفه ای</h3></a>
+                                                    <ul class="star-list">
+                                                        <li><i class="fa fa-star"></i></li>
+                                                        <li><i class="fa fa-star"></i></li>
+                                                        <li><i class="fa fa-star"></i></li>
+                                                        <li><i class="fa fa-star"></i></li>
+                                                        <li><i class="fa fa-star"></i></li>
+                                                    </ul>
+                                                    <div class="price">
+                                                        <span>800000 تومان</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-3">
+                                                <div class="single-product single-product-image">
+                                                    <img src="assets/img/shop/related-post/3.png" alt="Image">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="product-wrapper">
+                                        <div class="row align-items-center">
+                                            <div class="col-9">
+                                                <div class="single-product">
+                                                    <a href="#"><h3>تایر حرفه ای</h3></a>
+                                                    <ul class="star-list">
+                                                        <li><i class="fa fa-star"></i></li>
+                                                        <li><i class="fa fa-star"></i></li>
+                                                        <li><i class="fa fa-star"></i></li>
+                                                        <li><i class="fa fa-star"></i></li>
+                                                        <li><i class="fa fa-star"></i></li>
+                                                    </ul>
+                                                    <div class="price">
+                                                        <span>800000 تومان</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-3">
+                                                <div class="single-product single-product-image">
+                                                    <img src="assets/img/shop/related-post/4.png" alt="Image">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="product-wrapper">
+                                        <div class="row align-items-center">
+                                            <div class="col-9">
+                                                <div class="single-product">
+                                                    <a href="#"><h3>تایر حرفه ای</h3></a>
+                                                    <ul class="star-list">
+                                                        <li><i class="fa fa-star"></i></li>
+                                                        <li><i class="fa fa-star"></i></li>
+                                                        <li><i class="fa fa-star"></i></li>
+                                                        <li><i class="fa fa-star"></i></li>
+                                                        <li><i class="fa fa-star"></i></li>
+                                                    </ul>
+                                                    <div class="price">
+                                                        <span>800000 تومان</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-3">
+                                                <div class="single-product single-product-image">
+                                                    <img src="assets/img/shop/related-post/5.png" alt="Image">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> {% endcomment %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End Single Shop -->
+{% endblock main %}
